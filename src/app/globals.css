@@ -3,14 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  /* Fix anchor links hidden under sticky navbar */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
   }
 
   body {
     @apply bg-cream-200 text-earth-900 font-sans antialiased;
     font-size: 16px;
     line-height: 1.65;
+    /* Prevent horizontal overflow on mobile */
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5 {
@@ -18,19 +22,30 @@
     line-height: 1.25;
   }
 
+  /* Touch-action on all interactive elements — removes 300ms tap delay */
+  a, button, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Better date input on mobile */
+  input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
   input[type="date"]::-webkit-calendar-picker-indicator {
-    opacity: 0.6;
+    opacity: 0.5;
     cursor: pointer;
+    padding: 2px;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-terracotta text-white px-6 py-3 font-medium transition-all duration-200 hover:bg-terracotta-dark cursor-pointer inline-block text-center;
+    @apply bg-terracotta text-white px-6 py-3 font-medium transition-colors duration-200 hover:bg-terracotta-dark cursor-pointer inline-block text-center min-h-[44px] flex items-center justify-center;
   }
 
   .btn-outline-white {
-    @apply border border-white/70 text-white px-6 py-3 font-medium transition-all duration-200 hover:bg-white hover:text-earth-900 cursor-pointer inline-block text-center;
+    @apply border border-white/70 text-white px-6 py-3 font-medium transition-all duration-200 hover:bg-white hover:text-earth-900 cursor-pointer inline-block text-center min-h-[44px] flex items-center justify-center;
   }
 
   .section-divider {
@@ -38,15 +53,16 @@
   }
 
   .divider-line {
-    @apply h-px w-14 bg-earth-300;
+    @apply h-px w-12 bg-earth-300;
   }
 
   .container-main {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
+  /* Mobile: less padding; desktop: more */
   .section-padding {
-    @apply py-16 md:py-24;
+    @apply py-12 md:py-20 lg:py-24;
   }
 
   .card-hover {
@@ -57,5 +73,9 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  /* Use dynamic viewport height — avoids mobile browser chrome overlap */
+  .min-h-dvh {
+    min-height: 100dvh;
   }
 }
